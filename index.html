@@ -3,7 +3,8 @@
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#070510" />
   <title>🎭 Profesyonel & Yetişkin Çift Rol Yapma Dünyası | 14 Adımlı Tutku</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -32,6 +33,15 @@
       margin: 0;
       padding: 0;
       box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button,
+    .scenario-card,
+    .choice-card,
+    .filter-pill,
+    .starter-btn {
+      touch-action: manipulation;
     }
 
     body {
@@ -39,6 +49,7 @@
       background: var(--bg-dark);
       color: var(--text-main);
       min-height: 100vh;
+      min-height: 100dvh;
       overflow-x: hidden;
       display: flex;
       flex-direction: column;
@@ -1162,16 +1173,19 @@
 
     .toast {
       position: fixed;
-      bottom: 24px;
+      bottom: calc(20px + env(safe-area-inset-bottom));
       left: 50%;
       transform: translateX(-50%) translateY(20px);
       background: linear-gradient(135deg, #180c26, #2a1138);
       border: 1px solid var(--accent-pink);
       color: white;
-      padding: 12px 24px;
+      padding: 11px 20px;
       border-radius: 40px;
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
+      width: max-content;
+      max-width: calc(100vw - 24px);
+      text-align: center;
       z-index: 1000;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
       opacity: 0;
@@ -1191,22 +1205,398 @@
       z-index: 999;
     }
 
+    .finale-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
     @media (max-width: 768px) {
+      .app-container {
+        padding: 10px 10px calc(24px + env(safe-area-inset-bottom));
+      }
+
+      .top-controls-bar {
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+
+      body.in-game .top-controls-bar {
+        margin-bottom: 8px;
+      }
+
+      body.in-game .brand-badge,
+      body.in-game header {
+        display: none;
+      }
+
+      .top-quick-btns {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .icon-ctrl-btn {
+        min-height: 36px;
+        padding: 6px 10px;
+        font-size: 0.74rem;
+      }
+
+      header {
+        margin-bottom: 14px;
+      }
+
+      .brand-badge {
+        font-size: 0.7rem;
+        letter-spacing: 1.2px;
+        padding: 4px 12px;
+      }
+
+      h1 {
+        font-size: 1.75rem;
+      }
+
+      .subtitle {
+        font-size: 0.84rem;
+        line-height: 1.4;
+      }
+
       .players-config {
         grid-template-columns: 1fr;
         gap: 10px;
+        padding: 14px 12px;
+        margin-bottom: 14px;
+        border-radius: 16px;
       }
 
-      .choice-grid {
-        grid-template-columns: 1fr;
+      .player-card {
+        padding: 10px 12px;
+      }
+
+      .player-input,
+      .custom-input {
+        font-size: 16px;
+      }
+
+      .starter-selector {
+        width: 100%;
+      }
+
+      .starter-toggle {
+        width: 100%;
+      }
+
+      .starter-btn {
+        flex: 1;
+        padding: 8px 10px;
+        font-size: 0.84rem;
+      }
+
+      .scenario-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+
+      .scenario-title-area h2 {
+        font-size: 1.12rem;
+      }
+
+      .scenario-header .btn-primary {
+        width: 100%;
+        justify-content: center;
+        padding: 11px 18px;
+      }
+
+      .scenario-filter-bar {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 4px;
+        margin-bottom: 14px;
+        gap: 6px;
+      }
+
+      .scenario-filter-bar::-webkit-scrollbar {
+        display: none;
+      }
+
+      .filter-pill {
+        flex-shrink: 0;
+        padding: 7px 12px;
+        font-size: 0.76rem;
       }
 
       .scenario-grid {
         grid-template-columns: 1fr;
+        gap: 12px;
       }
 
-      h1 {
-        font-size: 2.1rem;
+      .scenario-card {
+        padding: 14px;
+        border-radius: 16px;
+      }
+
+      .scenario-card:hover,
+      .choice-card:hover {
+        transform: none;
+      }
+
+      .scenario-card:active,
+      .choice-card:active {
+        transform: scale(0.985);
+        border-color: var(--accent-pink);
+      }
+
+      .roleplay-active-game {
+        gap: 10px;
+      }
+
+      .game-hud {
+        padding: 10px 12px;
+        gap: 8px;
+        border-radius: 16px;
+      }
+
+      .game-hud > div:first-child {
+        width: 100%;
+        gap: 8px !important;
+      }
+
+      .hud-title-wrap {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .hud-title-wrap h3 {
+        font-size: 0.96rem;
+        line-height: 1.25;
+      }
+
+      .hud-route-badge {
+        font-size: 0.68rem;
+        padding: 2px 8px;
+      }
+
+      .back-btn {
+        padding: 6px 10px;
+        font-size: 0.76rem;
+      }
+
+      .vibe-meter-wrap {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+      }
+
+      .meter-stat-pill {
+        justify-content: center;
+        padding: 5px 6px;
+        font-size: 0.68rem;
+        text-align: center;
+      }
+
+      .step-track-panel {
+        padding: 10px;
+        border-radius: 16px;
+        overflow-x: visible;
+      }
+
+      .step-track {
+        min-width: 0;
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 6px;
+        justify-items: center;
+      }
+
+      .step-track::before {
+        display: none;
+      }
+
+      .step-node {
+        width: 28px;
+        height: 28px;
+        font-size: 0.7rem;
+      }
+
+      .step-node.active {
+        transform: scale(1.1);
+      }
+
+      .story-feed {
+        min-height: 200px;
+        max-height: 39dvh;
+        padding: 12px 10px;
+        gap: 10px;
+        border-radius: 16px;
+      }
+
+      .scene-intro-box,
+      .event-beat-box {
+        padding: 10px 12px;
+        gap: 8px;
+        font-size: 0.8rem;
+        border-radius: 12px;
+      }
+
+      .dialogue-row {
+        gap: 8px;
+      }
+
+      .female-row,
+      .male-row {
+        max-width: 95%;
+      }
+
+      .dialogue-avatar {
+        width: 34px;
+        height: 34px;
+        font-size: 1.2rem;
+      }
+
+      .dialogue-bubble {
+        padding: 10px 12px;
+        border-radius: 14px;
+        min-width: 0;
+      }
+
+      .bubble-header {
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+
+      .bubble-text {
+        font-size: 0.88rem;
+        line-height: 1.48;
+      }
+
+      .turn-callout {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding: 10px 12px;
+        border-radius: 14px;
+      }
+
+      .turn-callout-text h4 {
+        font-size: 0.92rem;
+      }
+
+      .turn-callout-text p {
+        font-size: 0.74rem;
+        line-height: 1.35;
+      }
+
+      .turn-actions-right {
+        justify-content: space-between;
+        width: 100%;
+      }
+
+      .undo-btn,
+      .turn-pill {
+        min-height: 32px;
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .choice-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .choice-card {
+        padding: 12px;
+        gap: 6px;
+      }
+
+      .choice-text {
+        font-size: 0.88rem;
+        line-height: 1.42;
+      }
+
+      .choice-event-preview {
+        flex-wrap: wrap;
+        font-size: 0.7rem;
+      }
+
+      .custom-input-box {
+        padding: 4px 4px 4px 12px;
+      }
+
+      .custom-input {
+        min-width: 0;
+      }
+
+      .custom-send-btn {
+        padding: 10px 14px;
+        flex-shrink: 0;
+      }
+
+      .finale-panel {
+        padding: 24px 14px;
+        border-radius: 16px;
+      }
+
+      .finale-icon {
+        font-size: 2.8rem;
+      }
+
+      .finale-title {
+        font-size: 1.48rem;
+      }
+
+      .finale-subtitle {
+        font-size: 0.86rem;
+      }
+
+      .stats-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .stat-box {
+        min-width: 0;
+        padding: 10px 12px;
+      }
+
+      .stat-box.finale-stat-wide {
+        grid-column: 1 / -1;
+        order: 3;
+      }
+
+      .stat-val {
+        font-size: 1.25rem;
+        line-height: 1.25;
+        word-break: break-word;
+      }
+
+      .highlight-quote-box {
+        padding: 12px 14px;
+        font-size: 0.82rem;
+      }
+
+      .finale-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .finale-actions .btn-gold,
+      .finale-actions .btn-primary,
+      .finale-actions .back-btn {
+        width: 100%;
+        justify-content: center;
+        padding: 11px 10px;
+        font-size: 0.8rem;
       }
     }
   </style>
@@ -1382,7 +1772,7 @@
           <div class="stat-val">14/14</div>
           <div class="stat-lbl">Toplam Replik</div>
         </div>
-        <div class="stat-box">
+        <div class="stat-box finale-stat-wide">
           <div class="stat-val" id="finalVibeScore">Ateşli & Tutkulu</div>
           <div class="stat-lbl">Çift Dinamiği</div>
         </div>
@@ -1391,7 +1781,7 @@
           <div class="stat-lbl">Kimya Uyumu</div>
         </div>
       </div>
-      <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+      <div class="finale-actions">
         <button class="btn-gold" onclick="restartSameScenario()">🔄 Tekrar Oyna</button>
         <button class="btn-primary" onclick="exitToRpSetup()">🎭 Yeni Senaryo Seç</button>
         <button class="back-btn" onclick="copyTranscript()">📋 Panoya Kopyala</button>
@@ -1697,6 +2087,8 @@
       document.getElementById('rpSetupView').style.display = 'none';
       document.getElementById('rpFinaleView').style.display = 'none';
       document.getElementById('rpGameView').style.display = 'flex';
+      document.body.classList.add('in-game');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
 
       document.getElementById('hudScenarioTitle').textContent = `${currentScenario.icon} ${currentScenario.title}`;
       updateRouteBadge(currentActiveRouteName);
@@ -2017,6 +2409,8 @@
       launchConfetti();
       document.getElementById('rpGameView').style.display = 'none';
       document.getElementById('rpFinaleView').style.display = 'block';
+      document.body.classList.remove('in-game');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
 
       let finaleType = 'Ateşli & Tutkulu Aşıklar 🔥';
       let finaleDesc = 'Tüm 14 karşılıklı adım inanılmaz bir tensel ve duygusal uyumla tamamlandı. Birbirinize verdiğiniz cevaplar doğrultusunda hikaye unutulmaz bir tutku zirvesine ulaştı!';
@@ -2056,9 +2450,12 @@
     }
 
     function exitToRpSetup() {
+      parkTypingIndicator();
       document.getElementById('rpGameView').style.display = 'none';
       document.getElementById('rpFinaleView').style.display = 'none';
       document.getElementById('rpSetupView').style.display = 'block';
+      document.body.classList.remove('in-game');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       renderScenarioGrid();
       checkSavedGameButton();
     }
@@ -2167,6 +2564,8 @@
         document.getElementById('rpSetupView').style.display = 'none';
         document.getElementById('rpFinaleView').style.display = 'none';
         document.getElementById('rpGameView').style.display = 'flex';
+        document.body.classList.add('in-game');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
 
         document.getElementById('hudScenarioTitle').textContent = `${currentScenario.icon} ${currentScenario.title}`;
         updateRouteBadge(currentActiveRouteName);
